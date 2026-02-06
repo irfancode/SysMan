@@ -40,10 +40,8 @@ const PlaceholderPage: React.FC<{ title: string; icon: React.ReactNode }> = ({ t
   )
 }
 
-export const ServicesPage: React.FC = () => {
-  const { t } = useTranslation()
-  return <PlaceholderPage title={t('navigation.services')} icon={<Activity />} />
-}
+// ServicesPage is now in a separate file (ServicesPage.tsx)
+export { default as ServicesPage } from './ServicesPage'
 
 export const StoragePage: React.FC = () => {
   const { t } = useTranslation()
