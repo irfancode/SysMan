@@ -1,0 +1,82 @@
+version: '3.8'
+
+services:
+  # Frontend Development
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile.dev
+    container_name: sysman-frontend-dev
+    ports:
+      - "3000:3000"
+      - "24678:24678"  # Vite HMR
+    environment:
+      - NODE_ENV=development
+      - VITE_API_URL=http://localhost:8000
+      - VITE_WS_URL=ws://localhost:8000
+    volumes:
+      - ./frontend:/app
+      - /app/node_modules
+    command: npm run dev
+    networks:
+      - sysman-network
+
+  # Backend Development
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile.dev
+    container_name: sysman-backend-dev
+    ports:
+      - "8000:8000"
+    environment:
+      - DATABASE_URL=postgresql://sysman:sysman_password@postgres:5432/sysman
+      - REDIS_URL=redis://redis:6379/0
+      - SECRET_KEY=dev-secret-key
+      - JWT_SECRET_KEY=dev-jwt-secret
+      - DEBUG=true
+      - RELOAD=true
+    volumes:
+      - ./backend:/app
+      - /:/host:ro
+      - /var/run/docker.sock:/var/run/docker.sock
+      - /run/dbus/system_bus_socket:/run/dbus/system_bus_socket
+    command: uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload
+    depends_on:
+      - postgres
+      - redis
+    networks:
+      - sysman-network
+    privileged: true
+
+  postgres:
+    image: postgres:16-alpine
+    container_name: sysman-postgres-dev
+    environment:
+      - POSTGRES_DB=sysman
+      - POSTGRES_USER=sysman
+      - POSTGRES_PASSWORD=sysman_password
+    volumes:
+      - postgres_dev_data:/var/lib/postgresql/data
+    ports:
+      - "5432:5432"
+    networks:
+      - sysman-network
+
+  redis:
+    image: redis:7-alpine
+    container_name: sysman-redis-dev
+    volumes:
+      - redis_dev_data:/data
+    ports:
+      - "6379:6379"
+    networks:
+      - sysman-network
+
+networks:
+  sysman-network:
+    driver: bridge
+
+volumes:
+  postgres_dev_data:
+  redis_dev_data:
