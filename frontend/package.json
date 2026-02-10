@@ -22,7 +22,7 @@
     "@tanstack/react-query": "^5.8.0",
     "zustand": "^4.4.7",
     "i18next": "^23.7.0",
-    "react-i18next": "^13.5.0",
+    "react-i18next": "^16.5.4",
     "i18next-browser-languagedetector": "^7.2.0",
     "i18next-http-backend": "^2.4.0",
     "framer-motion": "^10.16.0",
