@@ -16,7 +16,7 @@ redis==5.0.1
 python-jose[cryptography]==3.3.0
 passlib[bcrypt]==1.7.4
 python-pam==2.0.2
-PyJWT==2.8.0
+PyJWT==2.11.0
 
 # OAuth
 authlib==1.2.1
